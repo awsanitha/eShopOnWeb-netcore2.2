@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.eShopWeb.Web;
 using System;
 using System.Collections.Generic;
@@ -42,7 +42,7 @@ namespace Microsoft.eShopWeb.FunctionalTests.Web.Controllers
             string regexpression = @"name=""__RequestVerificationToken"" type=""hidden"" value=""([-A-Za-z0-9+=/\\_]+?)""";
             var regex = new Regex(regexpression);
             var match = regex.Match(input);
-            var group = match.Groups.LastOrDefault();
+            var group = match.Groups[1]; // Access the first capturing group
             Assert.NotNull(group);
             Assert.True(group.Value.Length > 50);
         }
@@ -63,7 +63,7 @@ namespace Microsoft.eShopWeb.FunctionalTests.Web.Controllers
             string regexpression = @"name=""__RequestVerificationToken"" type=""hidden"" value=""([-A-Za-z0-9+=/\\_]+?)""";
             var regex = new Regex(regexpression);
             var match = regex.Match(input);
-            return match.Groups.LastOrDefault().Value;
+            return match.Groups[1].Value; // Access the first capturing group
         }
 
         [Fact]

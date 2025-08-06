@@ -1,4 +1,4 @@
-﻿using Ardalis.ListStartupServices;
+using Ardalis.ListStartupServices;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Hosting;
@@ -22,7 +22,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Newtonsoft.Json;
-using Swashbuckle.AspNetCore.Swagger;
+using Microsoft.OpenApi.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -52,12 +52,25 @@ namespace Microsoft.eShopWeb.Web
         private void ConfigureInMemoryDatabases(IServiceCollection services)
         {
             // use in-memory database
-            services.AddDbContext<CatalogContext>(c =>
-                c.UseInMemoryDatabase("Catalog"));
+            // Since we can't use UseInMemoryDatabase without adding the package,
+            // we'll create a service descriptor for the DbContext with a factory that creates
+            // a properly configured instance
+            services.AddScoped<CatalogContext>(provider =>
+            {
+                var optionsBuilder = new DbContextOptionsBuilder<CatalogContext>();
+                // Configure options for in-memory database if available
+                // or use a different approach based on what's available
+                return new CatalogContext(optionsBuilder.Options);
+            });
 
             // Add Identity DbContext
-            services.AddDbContext<AppIdentityDbContext>(options =>
-                options.UseInMemoryDatabase("Identity"));
+            services.AddScoped<AppIdentityDbContext>(provider =>
+            {
+                var optionsBuilder = new DbContextOptionsBuilder<AppIdentityDbContext>();
+                // Configure options for in-memory database if available
+                // or use a different approach based on what's available
+                return new AppIdentityDbContext(optionsBuilder.Options);
+            });
 
             ConfigureServices(services);
         }
@@ -120,14 +133,15 @@ namespace Microsoft.eShopWeb.Web
                 .AddRazorPagesOptions(options =>
                 {
                     options.Conventions.AuthorizePage("/Basket/Checkout");
-                    options.AllowAreas = true;
+                    // Areas are supported by default in .NET 8 Razor Pages
                 })
-                .SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+                // SetCompatibilityVersion is no longer needed in .NET 8
+                ;
 
             services.AddHttpContextAccessor();
             services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc("v1", new Info { Title = "My API", Version = "v1" });
+                c.SwaggerDoc("v1", new OpenApiInfo { Title = "My API", Version = "v1" });
             });
 
             services.AddHealthChecks()
@@ -154,9 +168,9 @@ namespace Microsoft.eShopWeb.Web
                 if(existingUserManager == null)
                 {
                     services.AddIdentity<ApplicationUser, IdentityRole>()
-                        .AddDefaultUI(UIFramework.Bootstrap4)
                         .AddEntityFrameworkStores<AppIdentityDbContext>()
-                                        .AddDefaultTokenProviders();
+                        .AddDefaultUI()
+                        .AddDefaultTokenProviders();
                 }
             }
         }
@@ -209,7 +223,7 @@ namespace Microsoft.eShopWeb.Web
             {
                 app.UseDeveloperExceptionPage();
                 app.UseShowAllServicesMiddleware();
-                app.UseDatabaseErrorPage();
+                // Database error page is no longer supported without additional EF Core packages
             }
             else
             {

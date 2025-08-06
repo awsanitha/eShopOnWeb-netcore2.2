@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -41,7 +41,7 @@ namespace Microsoft.eShopWeb.FunctionalTests.Web.Controllers
                 });
 
                 services.AddIdentity<ApplicationUser, IdentityRole>()
-                        .AddDefaultUI(UIFramework.Bootstrap4)
+                        .AddDefaultUI()
                         .AddEntityFrameworkStores<AppIdentityDbContext>()
                         .AddDefaultTokenProviders();
 

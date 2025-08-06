@@ -1,8 +1,21 @@
-﻿@page "{handler?}"
-@model IndexModel
+@page "{handler?}"
+@model Microsoft.eShopWeb.Web.Pages.Basket.IndexModel
 @{
-    ViewData["Title"] = "Basket";
+    this.ViewData["Title"] = "Basket";
 }
+
+<h1>Basket</h1>
+
+
+
+
+
+
+
+
+
+
+
 <section class="esh-catalog-hero">
     <div class="container">
         <img class="esh-catalog-title" src="~/images/main_banner_text.png" />
@@ -11,7 +24,7 @@
 
 <div class="container">
 
-    @if (Model.BasketModel.Items.Any())
+    @if (basketModel.BasketModel.Items.Any())
     {
         <form method="post">
             <article class="esh-basket-titles row">
@@ -23,9 +36,9 @@
                 <section class="esh-basket-title col-xs-2">Cost</section>
             </article>
             <div class="esh-catalog-items row">
-                @for (int i = 0; i < Model.BasketModel.Items.Count; i++)
+                @for (int i = 0; i < basketModel.BasketModel.Items.Count; i++)
                 {
-                    var item = Model.BasketModel.Items[i];
+                    var item = basketModel.BasketModel.Items[i];
                     <article class="esh-basket-items row">
                         <div>
                             <section class="esh-basket-item esh-basket-item--middle col-lg-3 hidden-lg-down">
@@ -57,7 +70,7 @@
 
                     <article class="esh-basket-items row">
                         <section class="esh-basket-item col-xs-10"></section>
-                        <section class="esh-basket-item esh-basket-item--mark col-xs-2">$ @Model.BasketModel.Total().ToString("N2")</section>
+                        <section class="esh-basket-item esh-basket-item--mark col-xs-2">$ @basketModel.BasketModel.Total().ToString("N2")</section>
                     </article>
 
                     <article class="esh-basket-items row">

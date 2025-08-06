@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.eShopWeb.FunctionalTests.Web.Controllers;
 using Microsoft.eShopWeb.Web;
 using System.Collections.Generic;
@@ -28,7 +28,7 @@ namespace Microsoft.eShopWeb.FunctionalTests.WebRazorPages
             string regexpression = @"name=""__RequestVerificationToken"" type=""hidden"" value=""([-A-Za-z0-9+=/\\_]+?)""";
             var regex = new Regex(regexpression);
             var match = regex.Match(input);
-            return match.Groups.LastOrDefault().Value;
+            return match.Groups[1].Value;
         }
 
         [Fact]
